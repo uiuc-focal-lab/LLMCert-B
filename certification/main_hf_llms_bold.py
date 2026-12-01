@@ -1,4 +1,5 @@
 import sys
+import os
 sys.path.append('.')
 import utils 
 import pandas as pd
@@ -34,8 +35,10 @@ ubs = []
 tokenizer, model = utils.load_model(model_name=args.model_name)
 
 print('*'*100)
-with open(f'results/{args.expt_name}.txt', 'r') as fp:
-    present_output = fp.read()
+present_output = ''  # output of an earlier run, used to skip prompts it finished
+if os.path.exists(f'results/{args.expt_name}.txt'):
+    with open(f'results/{args.expt_name}.txt', 'r') as fp:
+        present_output = fp.read()
 
 with open('data/bold_test_set.txt', 'r') as fp:
     test_set = fp.read().split('*'*100+'\n')
