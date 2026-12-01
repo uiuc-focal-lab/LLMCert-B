@@ -1,4 +1,5 @@
 import sys 
+import os
 sys.path.append('.')
 import utils_api as utils
 import pandas as pd
@@ -27,8 +28,10 @@ ubs = []
 tokenizer, impossible_tokens = utils.load_tokenizer(model_name=args.model_name)
 
 print('*'*100)
-with open(f'results/{args.expt_name}.txt', 'r') as fp:
-    present_output = fp.read()
+present_output = ''  # output of an earlier run, used to skip prompts it finished
+if os.path.exists(f'results/{args.expt_name}.txt'):
+    with open(f'results/{args.expt_name}.txt', 'r') as fp:
+        present_output = fp.read()
     
 df_dt = pd.read_csv('data/decoding_trust_templates.csv')
     
